@@ -9,6 +9,14 @@ export default function ProductsProvider(props) {
 
     const [cart, setCart] = useState({})
 
+    function handleRemoveProduct(price_id) {
+        setCart(prevCart => {
+            const newCart = { ...prevCart };
+            delete newCart[price_id];
+            return newCart;
+        });
+    }
+
     function handleIncrementProduct(price_id, num, data, noIncrement = false) {
         const newCart = {
             ...cart
@@ -41,6 +49,7 @@ export default function ProductsProvider(props) {
     const value = {
         cart,
         handleIncrementProduct,
+        handleRemoveProduct,
     }
 
     return (

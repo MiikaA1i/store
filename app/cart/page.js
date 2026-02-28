@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 
 export default function CartPage() {
     const router = useRouter()
-    const { cart, handleIncrementProduct } = useProducts()
+    const { cart, handleIncrementProduct, handleRemoveProduct } = useProducts()
 
     // Challenge item - calculate the total cost of items in cart
     const total = Object.keys(cart).reduce((acc, curr) => {
@@ -84,6 +84,11 @@ export default function CartPage() {
 
                                         handleIncrementProduct(itemData.default_price, newValue, itemData, true)
                                     }} />
+                                    <div className="remove-button">
+                                    <button onClick={() => handleRemoveProduct(itemData.default_price)}>
+                                    Remove Item 
+                                    </button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
