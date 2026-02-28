@@ -37,11 +37,6 @@ export default function RootLayout({ children }) {
             <div className="hr" />
 
             <footer>
-              <div className="email-container">
-                <h5>Get a sneak peak at new additions to the store, special offers, and so much more.</h5>
-                <EmailInput />
-              </div>
-              <br />
               <div className="links-container">
                 <div>
                   <h3>About me</h3>
@@ -52,6 +47,10 @@ export default function RootLayout({ children }) {
                   <Link href={'/'}>Home</Link>
                   <Link href={'/cart'}>Cart</Link>
                 </div>
+                <div className="email-container">
+                <h5>Get a sneak peak at new additions to the store, special offers, and so much more.</h5>
+                <EmailInput />
+              </div>
                 {/*<div>
                   <h3>Support</h3>
                   <Link href={'/Contact'}>Contact</Link>
